@@ -29,7 +29,7 @@
       overflow-x: hidden;
     }
 
-    /* Control de visibilidad según dispositivo */
+    /* Visibilidad según dispositivo */
     .solo-celu {
       display: block;
     }
@@ -58,7 +58,7 @@
       text-align: center;
       padding: 24px;
       overflow: hidden;
-      transition: opacity 0.45s ease, visibility 0.45s ease;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
     }
 
     #overlay-inicio.oculto {
@@ -79,47 +79,41 @@
     .velo-apertura {
       position: absolute;
       inset: 0;
-      background: rgba(18, 12, 22, 0.35);
+      background: rgba(18, 12, 22, 0.22);
       z-index: 1;
     }
 
+    /* Centrado a la altura media/baja de la apertura (donde está "Tocá para entrar") */
     .contenido-apertura {
       position: relative;
       z-index: 2;
-      max-width: 380px;
+      max-width: 350px;
       width: 100%;
-      background: rgba(24, 17, 28, 0.82);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 24px;
-      padding: 24px 20px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      background: rgba(24, 17, 28, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 22px;
+      padding: 18px 16px;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
-      margin-top: auto;
-      margin-bottom: 32px;
-    }
-
-    @media (min-width: 768px) {
-      .contenido-apertura {
-        margin-bottom: 48px;
-      }
+      gap: 12px;
+      transform: translateY(14%);
     }
 
     .pregunta-musica {
-      font-size: clamp(1rem, 3.8vw, 1.15rem);
+      font-size: clamp(0.95rem, 3.6vw, 1.08rem);
       font-weight: 700;
       color: #fff;
-      line-height: 1.35;
+      line-height: 1.3;
     }
 
     .botones-apertura {
       display: flex;
       flex-direction: row;
-      gap: 10px;
+      gap: 8px;
       width: 100%;
     }
 
@@ -127,8 +121,8 @@
       flex: 1;
       border: none;
       border-radius: 999px;
-      padding: 13px 16px;
-      font-size: 0.95rem;
+      padding: 11px 14px;
+      font-size: 0.9rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.2s ease;
@@ -141,7 +135,7 @@
     #btn-musica-si {
       background: linear-gradient(135deg, var(--rosa), var(--dorado));
       color: var(--oscuro);
-      box-shadow: 0 8px 22px rgba(255, 105, 180, 0.35);
+      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.35);
     }
 
     #btn-musica-no {
@@ -153,8 +147,8 @@
     /* Botón flotante de música */
     #btn-musica {
       position: fixed;
-      top: max(14px, env(safe-area-inset-top));
-      right: max(14px, env(safe-area-inset-right));
+      top: max(12px, env(safe-area-inset-top));
+      right: max(12px, env(safe-area-inset-right));
       z-index: 50;
       background: rgba(24, 18, 28, 0.78);
       color: #fff;
@@ -190,7 +184,7 @@
       -webkit-user-drag: none;
     }
 
-    /* Zonas clicables limpias sobre la segunda imagen */
+    /* Zonas clicables limpias sobre la última imagen */
     .hotspot {
       position: absolute;
       cursor: pointer;
@@ -199,7 +193,6 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    /* Coordenadas base para CELULAR */
     .hotspot-maps-celu {
       left: 10%;
       top: 71.5%;
@@ -215,7 +208,6 @@
       border-radius: 999px;
     }
 
-    /* Coordenadas base para WEB / COMPU */
     .hotspot-maps-web {
       left: 15%;
       top: 70%;
@@ -231,7 +223,6 @@
       border-radius: 999px;
     }
 
-    /* Brillos decorativos sutiles */
     .brillos {
       position: fixed;
       inset: 0;
@@ -265,8 +256,8 @@
 
   <!-- Pantalla de apertura -->
   <div id="overlay-inicio">
-    <img class="fondo-apertura solo-celu" src="celu-apertura.png" alt="Bienvenida" />
-    <img class="fondo-apertura solo-web" src="web-apertura.png" alt="Bienvenida" />
+    <img class="fondo-apertura solo-celu" src="celu-apertura.png" alt="" />
+    <img class="fondo-apertura solo-web" src="web-apertura.png" alt="" />
     <div class="velo-apertura" aria-hidden="true"></div>
 
     <div class="contenido-apertura">
@@ -280,18 +271,15 @@
 
   <!-- Contenido de la invitación -->
   <main class="tarjeta-container">
-    <!-- PÁGINA 1 -->
-    <section class="pagina" aria-label="Portada">
-      <img class="solo-celu" src="celu-1.png" alt="Lo logré, me recibí" />
-      <img class="solo-web" src="web-1.png" alt="Lo logré, me recibí" />
+    <section class="pagina" aria-label="Página 1">
+      <img class="solo-celu" src="celu-1.png" alt="" />
+      <img class="solo-web" src="web-1.png" alt="" />
     </section>
 
-    <!-- PÁGINA 2 -->
-    <section class="pagina" aria-label="Detalles de la invitación">
-      <img class="solo-celu" src="celu-2.png" alt="Detalles del evento" />
-      <img class="solo-web" src="web-2.png" alt="Detalles del evento" />
+    <section class="pagina" aria-label="Página 2">
+      <img class="solo-celu" src="celu-2.png" alt="" />
+      <img class="solo-web" src="web-2.png" alt="" />
 
-      <!-- Botones invisibles sobre versión CELULAR -->
       <a
         class="hotspot hotspot-maps-celu solo-celu"
         href="https://maps.app.goo.gl/mRyoLM53uuWT77Ws6"
@@ -307,7 +295,6 @@
         aria-label="Confirmar asistencia por WhatsApp"
       ></a>
 
-      <!-- Botones invisibles sobre versión WEB -->
       <a
         class="hotspot hotspot-maps-web solo-web"
         href="https://maps.app.goo.gl/mRyoLM53uuWT77Ws6"
