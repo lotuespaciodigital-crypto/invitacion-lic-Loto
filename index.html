@@ -1,374 +1,41 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>¡Me recibí! — Licenciada en E-Commerce</title>
-  <style>
-    :root {
-      --rosa: #ff69b4;
-      --dorado: #ffc15e;
-      --oscuro: #1b1318;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      min-height: 100dvh;
-      background-color: #17131c;
-      color: #fff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Visibilidad según dispositivo */
-    .solo-celu {
-      display: block;
-    }
-    .solo-web {
-      display: none;
-    }
-
-    @media (min-width: 768px) {
-      .solo-celu {
-        display: none;
-      }
-      .solo-web {
-        display: block;
-      }
-    }
-
-    /* Pantalla de apertura */
-    #overlay-inicio {
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 24px;
-      overflow: hidden;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
-    }
-
-    #overlay-inicio.oculto {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .fondo-apertura {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: 0;
-    }
-
-    .velo-apertura {
-      position: absolute;
-      inset: 0;
-      background: rgba(18, 12, 22, 0.22);
-      z-index: 1;
-    }
-
-    /* Centrado a la altura media/baja de la apertura (donde está "Tocá para entrar") */
-    .contenido-apertura {
-      position: relative;
-      z-index: 2;
-      max-width: 350px;
-      width: 100%;
-      background: rgba(24, 17, 28, 0.88);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 22px;
-      padding: 18px 16px;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-      transform: translateY(14%);
-    }
-
-    .pregunta-musica {
-      font-size: clamp(0.95rem, 3.6vw, 1.08rem);
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.3;
-    }
-
-    .botones-apertura {
-      display: flex;
-      flex-direction: row;
-      gap: 8px;
-      width: 100%;
-    }
-
-    .btn-opcion {
-      flex: 1;
-      border: none;
-      border-radius: 999px;
-      padding: 11px 14px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.2s ease;
-    }
-
-    .btn-opcion:active {
-      transform: scale(0.97);
-    }
-
-    #btn-musica-si {
-      background: linear-gradient(135deg, var(--rosa), var(--dorado));
-      color: var(--oscuro);
-      box-shadow: 0 8px 20px rgba(255, 105, 180, 0.35);
-    }
-
-    #btn-musica-no {
-      background: rgba(255, 255, 255, 0.16);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.3);
-    }
-
-    /* Botón flotante de música */
-    #btn-musica {
-      position: fixed;
-      top: max(12px, env(safe-area-inset-top));
-      right: max(12px, env(safe-area-inset-right));
-      z-index: 50;
-      background: rgba(24, 18, 28, 0.78);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    /* Contenedor principal de las páginas */
-    .tarjeta-container {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .pagina {
-      position: relative;
-      width: 100%;
-      overflow: hidden;
-    }
-
-    .pagina img {
-      display: block;
-      width: 100%;
-      height: auto;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    /* Zonas clicables limpias sobre la última imagen */
-    .hotspot {
-      position: absolute;
-      cursor: pointer;
-      text-decoration: none;
-      background: transparent;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .hotspot-maps-celu {
-      left: 10%;
-      top: 71.5%;
-      width: 62%;
-      height: 8.5%;
-    }
-
-    .hotspot-wpp-celu {
-      left: 30.5%;
-      top: 79.5%;
-      width: 28%;
-      height: 18.5%;
-      border-radius: 999px;
-    }
-
-    .hotspot-maps-web {
-      left: 15%;
-      top: 70%;
-      width: 35%;
-      height: 10%;
-    }
-
-    .hotspot-wpp-web {
-      left: 55%;
-      top: 70%;
-      width: 25%;
-      height: 15%;
-      border-radius: 999px;
-    }
-
-    .brillos {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 20;
-      overflow: hidden;
-    }
-
-    .estrella {
-      position: absolute;
-      top: -20px;
-      color: #ffd700;
-      opacity: 0.65;
-      animation: caer linear infinite;
-    }
-
-    @keyframes caer {
-      to {
-        transform: translateY(105dvh) rotate(360deg);
-      }
-    }
-  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>¡Me recibí!</title>
+  <meta name="theme-color" content="#eadfd0">
+  <link rel="preload" as="image" href="img/web-apertura.webp" media="(orientation: landscape)">
+  <link rel="preload" as="image" href="img/celu-apertura.webp" media="(orientation: portrait)">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <audio id="musicaFondo" src="musica.mp3" loop preload="auto"></audio>
+  <!-- ===== APERTURA ===== -->
+  <main id="apertura" class="apertura">
+    <div class="stage">
+      <picture>
+        <source media="(orientation: portrait)" srcset="img/celu-apertura.webp">
+        <img src="img/web-apertura.webp" alt="Me recibí" class="stage__img">
+      </picture>
 
-  <div class="brillos" id="brillos"></div>
-
-  <button id="btn-musica" type="button" aria-label="Controlar música">♪ Música: OFF</button>
-
-  <!-- Pantalla de apertura -->
-  <div id="overlay-inicio">
-    <img class="fondo-apertura solo-celu" src="celu-apertura.png" alt="" />
-    <img class="fondo-apertura solo-web" src="web-apertura.png" alt="" />
-    <div class="velo-apertura" aria-hidden="true"></div>
-
-    <div class="contenido-apertura">
-      <p class="pregunta-musica">¿Querés abrir la invitación con música?</p>
-      <div class="botones-apertura">
-        <button id="btn-musica-si" class="btn-opcion" type="button">♪ Sí, con música</button>
-        <button id="btn-musica-no" class="btn-opcion" type="button">Sin música</button>
+      <div class="musica-botones">
+        <button type="button" id="btn-con-musica" class="btn btn--principal">Entrar con música ♪</button>
+        <button type="button" id="btn-sin-musica" class="btn btn--secundario">Entrar sin música</button>
       </div>
     </div>
-  </div>
-
-  <!-- Contenido de la invitación -->
-  <main class="tarjeta-container">
-    <section class="pagina" aria-label="Página 1">
-      <img class="solo-celu" src="celu-1.png" alt="" />
-      <img class="solo-web" src="web-1.png" alt="" />
-    </section>
-
-    <section class="pagina" aria-label="Página 2">
-      <img class="solo-celu" src="celu-2.png" alt="" />
-      <img class="solo-web" src="web-2.png" alt="" />
-
-      <a
-        class="hotspot hotspot-maps-celu solo-celu"
-        href="https://maps.app.goo.gl/mRyoLM53uuWT77Ws6"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Abrir ubicación en Google Maps"
-      ></a>
-      <a
-        class="hotspot hotspot-wpp-celu solo-celu"
-        href="https://wa.me/5491136416000?text=%C2%A1Hola!%20%C2%A1Felicitaciones%20Licenciada!%20Confirmo%20mi%20asistencia%20para%20el%2026%20de%20diciembre%20a%20las%2020hs%20%F0%9F%8E%89"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Confirmar asistencia por WhatsApp"
-      ></a>
-
-      <a
-        class="hotspot hotspot-maps-web solo-web"
-        href="https://maps.app.goo.gl/mRyoLM53uuWT77Ws6"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Abrir ubicación en Google Maps"
-      ></a>
-      <a
-        class="hotspot hotspot-wpp-web solo-web"
-        href="https://wa.me/5491136416000?text=%C2%A1Hola!%20%C2%A1Felicitaciones%20Licenciada!%20Confirmo%20mi%20asistencia%20para%20el%2026%20de%20diciembre%20a%20las%2020hs%20%F0%9F%8E%89"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Confirmar asistencia por WhatsApp"
-      ></a>
-    </section>
   </main>
 
-  <script>
-    const overlay = document.getElementById("overlay-inicio");
-    const btnMusicaSi = document.getElementById("btn-musica-si");
-    const btnMusicaNo = document.getElementById("btn-musica-no");
-    const btnMusica = document.getElementById("btn-musica");
-    const audio = document.getElementById("musicaFondo");
+  <!-- ===== CONTENIDO (acá vamos sumando las otras pantallas) ===== -->
+  <section id="contenido" class="contenido" hidden>
+    <p>Acá va el resto de la invitación 💖</p>
+  </section>
 
-    let reproduciendo = false;
+  <!-- Botón para silenciar / activar música una vez adentro -->
+  <button type="button" id="btn-toggle-musica" class="toggle-musica" aria-label="Activar o silenciar música" hidden>♪</button>
 
-    function actualizarBotonMusica() {
-      btnMusica.textContent = reproduciendo ? "♪ Música: ON" : "♪ Música: OFF";
-    }
+  <audio id="musica" src="audio/musica.mp3" loop preload="auto"></audio>
 
-    async function iniciarMusica() {
-      try {
-        await audio.play();
-        reproduciendo = true;
-      } catch (e) {
-        reproduciendo = false;
-      }
-      actualizarBotonMusica();
-    }
-
-    btnMusicaSi.addEventListener("click", async () => {
-      overlay.classList.add("oculto");
-      await iniciarMusica();
-    });
-
-    btnMusicaNo.addEventListener("click", () => {
-      audio.pause();
-      reproduciendo = false;
-      actualizarBotonMusica();
-      overlay.classList.add("oculto");
-    });
-
-    btnMusica.addEventListener("click", async () => {
-      if (reproduciendo) {
-        audio.pause();
-        reproduciendo = false;
-        actualizarBotonMusica();
-      } else {
-        await iniciarMusica();
-      }
-    });
-
-    const contenedorBrillos = document.getElementById("brillos");
-    const simbolos = ["✦", "✧", "⋆"];
-    for (let i = 0; i < 12; i++) {
-      const span = document.createElement("span");
-      span.className = "estrella";
-      span.textContent = simbolos[i % simbolos.length];
-      span.style.left = Math.random() * 100 + "%";
-      span.style.fontSize = (10 + Math.random() * 9) + "px";
-      span.style.animationDuration = (7 + Math.random() * 7) + "s";
-      span.style.animationDelay = (Math.random() * 6) + "s";
-      contenedorBrillos.appendChild(span);
-    }
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
