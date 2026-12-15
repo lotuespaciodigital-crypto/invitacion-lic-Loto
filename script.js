@@ -8,22 +8,17 @@ const btnToggle = document.getElementById("btn-toggle-musica");
 musica.volume = 0.6;
 
 function entrar(conMusica) {
-  btnToggle.hidden = false;
-
   if (conMusica) {
     // Tiene que ejecutarse dentro del click para que el navegador lo permita
     musica.play().catch(() => {});
-    btnToggle.classList.remove("silenciada");
-  } else {
-    musica.pause();
-    btnToggle.classList.add("silenciada");
+    btnToggle.hidden = false;
   }
 
   apertura.classList.add("salir");
   setTimeout(() => {
     apertura.hidden = true;
     contenido.hidden = false;
-    window.scrollTo({ top: 0, behavior: "instant" });
+    window.scrollTo(0, 0);
   }, 600);
 }
 
@@ -32,7 +27,7 @@ btnSin.addEventListener("click", () => entrar(false));
 
 btnToggle.addEventListener("click", () => {
   if (musica.paused) {
-    musica.play().catch(() => {});
+    musica.play();
     btnToggle.classList.remove("silenciada");
   } else {
     musica.pause();
