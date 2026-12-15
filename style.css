@@ -1,12 +1,13 @@
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap");
 
-/* Dreaming Outloud Sans no está en Google Fonts: subí el archivo a /fonts.
+/* Dreaming Outloud Sans no está en Google Fonts: si tenés el archivo,
+   subilo al repo con el nombre DreamingOutloudSans.woff2 (o .ttf / .otf).
    Si no está, se usa Fredoka como reemplazo. */
 @font-face {
   font-family: "Dreaming Outloud Sans";
-  src: url("fonts/DreamingOutloudSans.woff2") format("woff2"),
-       url("fonts/DreamingOutloudSans.ttf") format("truetype"),
-       url("fonts/DreamingOutloudSans.otf") format("opentype");
+  src: url("DreamingOutloudSans.woff2") format("woff2"),
+       url("DreamingOutloudSans.ttf") format("truetype"),
+       url("DreamingOutloudSans.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
   font-display: swap;
