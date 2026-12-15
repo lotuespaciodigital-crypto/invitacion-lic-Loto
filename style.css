@@ -23,7 +23,7 @@
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-html, body { height: 100%; }
+html, body { min-height: 100%; }
 
 body {
   background: var(--papel);
@@ -120,16 +120,23 @@ body {
   .btn:focus-visible { outline-width: .8cqw; outline-offset: .8cqw; }
 }
 
-/* ====== Contenido (provisorio) ====== */
+/* ====== Contenido (pantallas siguientes) ====== */
 .contenido {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--papel);
+}
+
+.pantalla {
+  width: 100%;
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  text-align: center;
-  padding: 2rem;
-  color: var(--rosa-oscuro);
-  font-size: 1.4rem;
 }
+
+[hidden] { display: none !important; }
 
 /* ====== Botón de música flotante ====== */
 .toggle-musica {
