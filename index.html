@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>¡Me recibí!</title>
   <meta name="theme-color" content="#eadfd0">
- <link rel="preload" as="image" href="img/web-apertura.png" media="(orientation: landscape)">
-<link rel="preload" as="image" href="img/celu-apertura.png" media="(orientation: portrait)">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,8 +13,8 @@
   <main id="apertura" class="apertura">
     <div class="stage">
       <picture>
-     <source media="(orientation: portrait)" srcset="img/celu-apertura.png">
-<img src="img/web-apertura.png" alt="Me recibí" class="stage__img">
+        <source media="(orientation: portrait)" srcset="celu-apertura.png">
+        <img src="web-apertura.png" alt="Me recibí" class="stage__img">
       </picture>
 
       <div class="musica-botones">
@@ -34,7 +32,7 @@
   <!-- Botón para silenciar / activar música una vez adentro -->
   <button type="button" id="btn-toggle-musica" class="toggle-musica" aria-label="Activar o silenciar música" hidden>♪</button>
 
-  <audio id="musica" src="audio/musica.mp3" loop preload="auto"></audio>
+  <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
 
   <script src="script.js"></script>
 </body>
