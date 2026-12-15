@@ -1,1 +1,156 @@
+@import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap");
 
+/* Dreaming Outloud Sans no está en Google Fonts: subí el archivo a /fonts.
+   Si no está, se usa Fredoka como reemplazo. */
+@font-face {
+  font-family: "Dreaming Outloud Sans";
+  src: url("fonts/DreamingOutloudSans.woff2") format("woff2"),
+       url("fonts/DreamingOutloudSans.ttf") format("truetype"),
+       url("fonts/DreamingOutloudSans.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --papel: #eadfd0;
+  --rosa: #ff5fa8;
+  --rosa-oscuro: #e0368a;
+  --blanco: #fff;
+  --fuente: "Dreaming Outloud Sans", "Fredoka", "Trebuchet MS", sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--papel);
+  font-family: var(--fuente);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ====== APERTURA ====== */
+.apertura {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  background: var(--papel);
+  transition: opacity .6s ease;
+}
+.apertura.salir { opacity: 0; pointer-events: none; }
+
+/* El "stage" mantiene la proporción exacta de la imagen,
+   así los botones quedan siempre en el mismo lugar respecto del dibujo. */
+.stage {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1366 / 768;               /* compu */
+  width: min(100vw, 100dvh * 1366 / 768);
+}
+.stage__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (orientation: portrait) {          /* celu */
+  .stage {
+    aspect-ratio: 1414 / 2000;
+    width: min(100vw, 100dvh * 1414 / 2000);
+  }
+}
+
+/* ====== Botones ====== */
+.musica-botones {
+  position: absolute;
+  left: 50.5%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 1.2cqw;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  top: 21.8%;                             /* compu: debajo de "Me Recibí" */
+}
+
+.btn {
+  font-family: var(--fuente);
+  cursor: pointer;
+  border-radius: 999px;
+  border: .22cqw solid var(--rosa);
+  font-size: 1.45cqw;
+  line-height: 1;
+  padding: .75cqw 1.8cqw;
+  transition: transform .15s ease, background-color .15s ease, color .15s ease;
+}
+.btn--principal {
+  background: var(--rosa);
+  color: var(--blanco);
+  box-shadow: 0 .3cqw .8cqw rgba(224, 54, 138, .35);
+}
+.btn--secundario {
+  background: rgba(255, 255, 255, .75);
+  color: var(--rosa-oscuro);
+}
+.btn:hover { transform: translateY(-.15cqw); }
+.btn--principal:hover { background: var(--rosa-oscuro); border-color: var(--rosa-oscuro); }
+.btn--secundario:hover { background: var(--blanco); }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible { outline: .3cqw solid #333; outline-offset: .3cqw; }
+
+/* Celu: debajo de "Me Recibí", uno arriba del otro */
+@media (orientation: portrait) {
+  .musica-botones {
+    top: 67%;
+    left: 51%;
+    flex-direction: column;
+    gap: 2.2cqw;
+  }
+  .btn {
+    font-size: 4.6cqw;
+    padding: 2.4cqw 6cqw;
+    border-width: .6cqw;
+  }
+  .btn--principal { box-shadow: 0 1cqw 2.4cqw rgba(224, 54, 138, .35); }
+  .btn--secundario { font-size: 3.8cqw; padding: 1.8cqw 5cqw; }
+  .btn:hover { transform: none; }
+  .btn:focus-visible { outline-width: .8cqw; outline-offset: .8cqw; }
+}
+
+/* ====== Contenido (provisorio) ====== */
+.contenido {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 2rem;
+  color: var(--rosa-oscuro);
+  font-size: 1.4rem;
+}
+
+/* ====== Botón de música flotante ====== */
+.toggle-musica {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid var(--rosa);
+  background: var(--rosa);
+  color: var(--blanco);
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 10;
+}
+.toggle-musica.silenciada {
+  background: var(--blanco);
+  color: var(--rosa);
+  text-decoration: line-through;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apertura, .btn { transition: none; }
+}
