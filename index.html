@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
@@ -122,16 +122,22 @@
       .btn:focus-visible { outline-width: .8cqw; outline-offset: .8cqw; }
     }
 
-    /* ====== Contenido (provisorio) ====== */
+    /* ====== CONTENIDO (pantallas de la invitación) ====== */
     .contenido {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: var(--papel);
+    }
+
+    .pantalla {
+      min-height: 100vh;
       min-height: 100dvh;
+      width: 100%;
       display: grid;
       place-items: center;
-      text-align: center;
-      padding: 2rem;
-      color: var(--rosa-oscuro);
-      font-size: 1.4rem;
     }
+
     [hidden] { display: none !important; }
 
     /* ====== Botón de música flotante ====== */
@@ -177,10 +183,22 @@
     </div>
   </main>
 
-  <!-- ===== CONTENIDO (acá vamos sumando las otras pantallas) ===== -->
-  <section id="contenido" class="contenido" hidden>
-    <p>Acá va el resto de la invitación 💖</p>
-  </section>
+  <!-- ===== CONTENIDO ===== -->
+  <div id="contenido" class="contenido" hidden>
+
+    <!-- PANTALLA 2: LO LOGRÉ - ME RECIBÍ -->
+    <section id="pagina-2" class="pantalla" aria-label="Lo logré, me recibí">
+      <div class="stage">
+        <picture>
+          <source media="(orientation: portrait)" srcset="celu-2.jpg">
+          <img src="web-2.jpg" alt="Lo logré, me recibí" class="stage__img">
+        </picture>
+      </div>
+    </section>
+
+    <!-- ACÁ SUMAMOS LA PANTALLA 3 Y 4 -->
+
+  </div>
 
   <!-- Botón para silenciar / activar música una vez adentro -->
   <button type="button" id="btn-toggle-musica" class="toggle-musica" aria-label="Activar o silenciar música" hidden>♪</button>
@@ -198,10 +216,12 @@
     musica.volume = 0.6;
 
     function entrar(conMusica) {
+      btnToggle.hidden = false;
       if (conMusica) {
-        // Tiene que ejecutarse dentro del click para que el navegador lo permita
         musica.play().catch(() => {});
-        btnToggle.hidden = false;
+        btnToggle.classList.remove("silenciada");
+      } else {
+        btnToggle.classList.add("silenciada");
       }
       apertura.classList.add("salir");
       setTimeout(() => {
