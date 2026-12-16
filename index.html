@@ -126,6 +126,7 @@
 
     /* ====== CONTENIDO (las páginas van una debajo de otra) ====== */
     .contenido {
+      overflow-x: hidden;
       animation: aparecer .9s ease both;
     }
     @keyframes aparecer {
@@ -133,9 +134,34 @@
       to   { opacity: 1; }
     }
 
-    /* Cada página es una imagen a todo el ancho de la pantalla */
-    .pagina { display: block; width: 100%; }
+    /* Transición entre páginas:
+       cada página se superpone un poco sobre la anterior y su borde de arriba
+       se desvanece, así no se ve ninguna línea de unión.
+       --fade   = cuánto se desvanece el borde (% de la altura de la imagen)
+       --solapa = cuánto se pisa con la página de arriba (tiene que ser igual al fade)
+       Si querés una transición más larga o más corta, tocá estos dos números. */
+    .pagina {
+      --fade: 16%;
+      --solapa: 9vw;
+      display: block;
+      position: relative;
+      width: 100%;
+    }
     .pagina img { display: block; width: 100%; height: auto; }
+
+    @media (orientation: portrait) {
+      .pagina {
+        --fade: 8%;
+        --solapa: 11.3vw;
+      }
+    }
+
+    /* La primera página no se desvanece; de la segunda en adelante, sí */
+    .pagina:not(:first-child) {
+      margin-top: calc(var(--solapa) * -1);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
+              mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
+    }
 
     /* ====== Botón de música flotante ====== */
     .toggle-musica {
@@ -190,11 +216,14 @@
       <img src="web-2.png" alt="Lo logré, me recibí">
     </picture>
 
-    <!-- Página 3: pegar acá abajo la siguiente (mismo formato que la página 2) -->
-<picture class="pagina">
-  <source media="(orientation: portrait)" srcset="celu-3.png">
-  <img src="web-3.png" alt="Página 3">
-</picture>
+    <!-- Página 3 (si todavía no subiste web-3.png y celu-3.png, no se muestra) -->
+    <picture class="pagina">
+      <source media="(orientation: portrait)" srcset="celu-3.png">
+      <img src="web-3.png" alt="Página 3" onerror="this.closest('picture').remove()">
+    </picture>
+
+    <!-- Página 4: pegar acá abajo la siguiente (mismo formato que la página 3) -->
+
   </div>
 
   <!-- Botón para silenciar / activar música una vez adentro -->
