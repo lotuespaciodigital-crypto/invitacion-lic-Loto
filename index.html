@@ -32,12 +32,14 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
+    html { background: var(--papel); }
     body {
+      min-height: 100%;
       background: var(--papel);
       font-family: var(--fuente);
       -webkit-tap-highlight-color: transparent;
     }
+    [hidden] { display: none !important; }
 
     /* ====== APERTURA ====== */
     .apertura {
@@ -67,7 +69,7 @@
       }
     }
 
-    /* ====== Botones de música (a la altura de la pancita) ====== */
+    /* ====== Botones de música ====== */
     .musica-botones {
       position: absolute;
       left: 48.7%;
@@ -107,7 +109,7 @@
     .btn:active { transform: scale(.97); }
     .btn:focus-visible { outline: .3cqw solid #333; outline-offset: .3cqw; }
 
-    /* Celu: uno arriba del otro, un poco más abajo */
+    /* Celu: uno arriba del otro */
     @media (orientation: portrait) {
       .musica-botones {
         top: 70%;                              /* celu: <- subí o bajá este número para moverlos */
@@ -122,17 +124,18 @@
       .btn:focus-visible { outline-width: .8cqw; outline-offset: .8cqw; }
     }
 
-    /* ====== Contenido (provisorio) ====== */
+    /* ====== CONTENIDO (las páginas van una debajo de otra) ====== */
     .contenido {
-      min-height: 100dvh;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 2rem;
-      color: var(--rosa-oscuro);
-      font-size: 1.4rem;
+      animation: aparecer .9s ease both;
     }
-    [hidden] { display: none !important; }
+    @keyframes aparecer {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* Cada página es una imagen a todo el ancho de la pantalla */
+    .pagina { display: block; width: 100%; }
+    .pagina img { display: block; width: 100%; height: auto; }
 
     /* ====== Botón de música flotante ====== */
     .toggle-musica {
@@ -157,6 +160,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .apertura, .btn { transition: none; }
+      .contenido { animation: none; }
     }
   </style>
 </head>
@@ -177,10 +181,18 @@
     </div>
   </main>
 
-  <!-- ===== CONTENIDO (acá vamos sumando las otras pantallas) ===== -->
-  <section id="contenido" class="contenido" hidden>
-    <p>Acá va el resto de la invitación 💖</p>
-  </section>
+  <!-- ===== CONTENIDO: acá van las páginas que siguen ===== -->
+  <div id="contenido" class="contenido" hidden>
+
+    <!-- Página 2 -->
+    <picture class="pagina">
+      <source media="(orientation: portrait)" srcset="celu-2.png">
+      <img src="web-2.png" alt="Lo logré, me recibí">
+    </picture>
+
+    <!-- Página 3: pegar acá abajo la siguiente (mismo formato que la página 2) -->
+
+  </div>
 
   <!-- Botón para silenciar / activar música una vez adentro -->
   <button type="button" id="btn-toggle-musica" class="toggle-musica" aria-label="Activar o silenciar música" hidden>♪</button>
