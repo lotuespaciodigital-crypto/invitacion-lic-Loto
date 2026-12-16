@@ -195,3 +195,72 @@
       </picture>
 
       <div class="musica-botones">
+        <button type="button" id="btn-con-musica" class="btn btn--principal">Con música ♪</button>
+        <button type="button" id="btn-sin-musica" class="btn btn--secundario">Sin música</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== CONTENIDO: acá van las páginas que siguen ===== -->
+  <div id="contenido" class="contenido" hidden>
+
+    <!-- Página 2 (sin efecto: se ve entera) -->
+    <picture class="pagina">
+      <source media="(orientation: portrait)" srcset="celu-2.png">
+      <img src="web-2.png" alt="Lo logré, me recibí">
+    </picture>
+
+    <!-- Página 3 (con transición; si todavía no subiste web-3.png y celu-3.png, no se muestra) -->
+    <picture class="pagina pagina--fade">
+      <source media="(orientation: portrait)" srcset="celu-3.png">
+      <img src="web-3.png" alt="Página 3" onerror="this.closest('picture').remove()">
+    </picture>
+
+    <!-- Página 4: pegar acá abajo la siguiente, con class="pagina pagina--fade" -->
+
+  </div>
+
+  <!-- Botón para silenciar / activar música una vez adentro -->
+  <button type="button" id="btn-toggle-musica" class="toggle-musica" aria-label="Activar o silenciar música" hidden>♪</button>
+
+  <audio id="musica" src="musica.mp3" loop preload="auto"></audio>
+
+  <script>
+    const apertura = document.getElementById("apertura");
+    const contenido = document.getElementById("contenido");
+    const musica = document.getElementById("musica");
+    const btnCon = document.getElementById("btn-con-musica");
+    const btnSin = document.getElementById("btn-sin-musica");
+    const btnToggle = document.getElementById("btn-toggle-musica");
+
+    musica.volume = 0.6;
+
+    function entrar(conMusica) {
+      if (conMusica) {
+        // Tiene que ejecutarse dentro del click para que el navegador lo permita
+        musica.play().catch(() => {});
+        btnToggle.hidden = false;
+      }
+      apertura.classList.add("salir");
+      setTimeout(() => {
+        apertura.hidden = true;
+        contenido.hidden = false;
+        window.scrollTo(0, 0);
+      }, 600);
+    }
+
+    btnCon.addEventListener("click", () => entrar(true));
+    btnSin.addEventListener("click", () => entrar(false));
+
+    btnToggle.addEventListener("click", () => {
+      if (musica.paused) {
+        musica.play();
+        btnToggle.classList.remove("silenciada");
+      } else {
+        musica.pause();
+        btnToggle.classList.add("silenciada");
+      }
+    });
+  </script>
+</body>
+</html>
