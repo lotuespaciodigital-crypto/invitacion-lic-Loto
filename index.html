@@ -137,12 +137,7 @@
     .pagina { display: block; position: relative; width: 100%; }
     .pagina img { display: block; width: 100%; height: auto; }
 
-    /* Transición entre páginas (solo las que tienen la clase "pagina--fade"):
-       el borde de arriba se desvanece un poquito y se superpone con la página
-       de arriba, así no se ve la línea de unión.
-       --fade   = cuánto se desvanece el borde (% de la altura de la imagen)
-       --solapa = cuánto se pisa con la página de arriba
-       Para que se note más, subí los dos números; para que tape menos, bajalos. */
+    /* Transición entre páginas (solo las que tienen la clase "pagina--fade") */
     .pagina--fade {
       --fade: 6%;
       --solapa: 3.4vw;
@@ -155,6 +150,59 @@
         --fade: 3.5%;
         --solapa: 5vw;
       }
+    }
+
+    /* ====== LINKS INVISIBLES SOBRE LA IMAGEN (página 3) ======
+       Cada zona se posiciona con porcentajes respecto de la imagen:
+         left   = distancia desde el borde izquierdo
+         top    = distancia desde el borde de arriba
+         width  = ancho
+         height = alto (el círculo usa aspect-ratio, así que solo lleva width)
+       Para ver dónde están, abrí la página agregando  ?editar  al final de la dirección. */
+    .zona {
+      position: absolute;
+      display: block;
+      z-index: 3;
+      border-radius: 12px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .zona:focus-visible { outline: 3px solid var(--rosa-oscuro); outline-offset: 2px; }
+
+    /* Compu */
+    .zona--mapa {            /* dirección -> Google Maps */
+      left: 24.5%;
+      top: 77.6%;
+      width: 27%;
+      height: 10%;
+    }
+    .zona--wsp {             /* círculo "confirmar asistencia" -> WhatsApp */
+      left: 52.4%;
+      top: 66%;
+      width: 19%;
+      aspect-ratio: 1 / 1;
+      border-radius: 50%;
+    }
+
+    /* Celu */
+    @media (orientation: portrait) {
+      .zona--mapa {
+        left: 11.3%;
+        top: 72.7%;
+        width: 46%;
+        height: 6.3%;
+      }
+      .zona--wsp {
+        left: 31.3%;
+        top: 80.2%;
+        width: 26.6%;
+      }
+    }
+
+    /* Modo para acomodar: se activa con ?editar */
+    body.editar .zona {
+      background: rgba(255, 95, 168, .35);
+      outline: 2px dashed var(--rosa-oscuro);
     }
 
     /* ====== Botón de música flotante ====== */
@@ -205,16 +253,32 @@
   <div id="contenido" class="contenido" hidden>
 
     <!-- Página 2 (sin efecto: se ve entera) -->
-    <picture class="pagina">
-      <source media="(orientation: portrait)" srcset="celu-2.png">
-      <img src="web-2.png" alt="Lo logré, me recibí">
-    </picture>
+    <div class="pagina">
+      <picture>
+        <source media="(orientation: portrait)" srcset="celu-2.png">
+        <img src="web-2.png" alt="Lo logré, me recibí">
+      </picture>
+    </div>
 
-    <!-- Página 3 (con transición; si todavía no subiste web-3.png y celu-3.png, no se muestra) -->
-    <picture class="pagina pagina--fade">
-      <source media="(orientation: portrait)" srcset="celu-3.png">
-      <img src="web-3.png" alt="Página 3" onerror="this.closest('picture').remove()">
-    </picture>
+    <!-- Página 3 (con transición + links invisibles) -->
+    <div class="pagina pagina--fade">
+      <picture>
+        <source media="(orientation: portrait)" srcset="celu-3.png">
+        <img src="web-3.png" alt="Soy licenciada en e-commerce. Te espero el 26 de diciembre a las 20 hs" onerror="this.closest('.pagina').remove()">
+      </picture>
+
+      <!-- Link invisible sobre la dirección: abre Google Maps -->
+      <a class="zona zona--mapa"
+         href="https://maps.app.goo.gl/avvd6DMTxziHVnwp6"
+         target="_blank" rel="noopener"
+         aria-label="Ver la dirección en Google Maps"></a>
+
+      <!-- Link invisible sobre el círculo "Confirmar asistencia": abre WhatsApp con un mensaje -->
+      <a class="zona zona--wsp"
+         href="https://wa.me/5491136416000?text=%C2%A1Hola!%20Te%20aviso%20por%20tu%20recibida%20%F0%9F%8E%93%20Mi%20respuesta%20es%3A%20S%C3%8D%20%2F%20NO%20%28borr%C3%A1%20la%20que%20no%20va%29.%20Mi%20nombre%20es%3A%20"
+         target="_blank" rel="noopener"
+         aria-label="Confirmar asistencia por WhatsApp"></a>
+    </div>
 
     <!-- Página 4: pegar acá abajo la siguiente, con class="pagina pagina--fade" -->
 
@@ -234,6 +298,9 @@
     const btnToggle = document.getElementById("btn-toggle-musica");
 
     musica.volume = 0.6;
+
+    // Modo para acomodar los links: agregar ?editar a la dirección
+    if (location.search.includes("editar")) document.body.classList.add("editar");
 
     function entrar(conMusica) {
       if (conMusica) {
