@@ -43,29 +43,62 @@
 
     /* ====== APERTURA ====== */
     .apertura {
+      position: relative;
       min-height: 100vh;
       min-height: 100dvh;
       display: grid;
       place-items: center;
       background: var(--papel);
+      overflow: hidden;
       transition: opacity .6s ease;
     }
     .apertura.salir { opacity: 0; pointer-events: none; }
 
-    /* El "stage" mantiene la proporción de la imagen, así los botones
-       quedan siempre en el mismo lugar respecto del dibujo. */
-    .stage {
-      position: relative;
-      container-type: inline-size;
-      aspect-ratio: 1366 / 768;                /* compu */
-      width: min(100vw, 100dvh * 1366 / 768);
+    /* Fondo: la misma imagen, agrandada y difuminada, para que no queden franjas vacías */
+    .apertura::before {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background: url("web-apertura.png") center / cover no-repeat;
+      filter: blur(26px);
+      z-index: 0;
     }
-    .stage__img { display: block; width: 100%; height: 100%; }
+    @media (orientation: portrait) {
+      .apertura::before { background-image: url("celu-apertura.png"); }
+    }
+
+    /* El "stage" mantiene la proporción de la imagen, así los botones
+       quedan siempre en el mismo lugar respecto del dibujo.
+       --u = 1% del ancho de la imagen (todas las medidas de los botones salen de ahí). */
+    .stage {
+      --w: min(100vw, 100dvh * 1366 / 768);
+      --u: calc(var(--w) / 100);
+      position: relative;
+      z-index: 1;
+      aspect-ratio: 1366 / 768;                /* compu */
+      width: var(--w);
+    }
+    .stage__img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      /* bordes que se funden con el fondo difuminado */
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 2.5%, #000 97.5%, transparent 100%),
+                          linear-gradient(to right, transparent 0, #000 2%, #000 98%, transparent 100%);
+      -webkit-mask-composite: source-in;
+              mask-image: linear-gradient(to bottom, transparent 0, #000 2.5%, #000 97.5%, transparent 100%),
+                          linear-gradient(to right, transparent 0, #000 2%, #000 98%, transparent 100%);
+              mask-composite: intersect;
+    }
 
     @media (orientation: portrait) {           /* celu */
       .stage {
+        --w: min(100vw, 100dvh * 1414 / 2000);
         aspect-ratio: 1414 / 2000;
-        width: min(100vw, 100dvh * 1414 / 2000);
+      }
+      .stage__img {
+        -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
+                mask-image: linear-gradient(to bottom, transparent 0, #000 4%, #000 96%, transparent 100%);
       }
     }
 
@@ -77,7 +110,7 @@
       transform: translateX(-50%);
       display: flex;
       flex-direction: row;                     /* compu: uno al lado del otro */
-      gap: 1cqw;
+      gap: calc(var(--u) * 1);
       align-items: center;
       justify-content: center;
       white-space: nowrap;
@@ -88,26 +121,34 @@
       font-family: var(--fuente);
       cursor: pointer;
       border-radius: 999px;
-      border: .2cqw solid var(--rosa);
-      font-size: 1.3cqw;
+      border: calc(var(--u) * .2) solid var(--rosa);
+      font-size: max(11px, calc(var(--u) * 1.3));
       line-height: 1;
-      padding: .7cqw 1.4cqw;
+      padding: calc(var(--u) * .7) calc(var(--u) * 1.4);
       transition: transform .15s ease, background-color .15s ease;
     }
     .btn--principal {
       background: var(--rosa);
       color: var(--blanco);
-      box-shadow: 0 .3cqw .8cqw rgba(224, 54, 138, .35);
+      box-shadow: 0 calc(var(--u) * .3) calc(var(--u) * .8) rgba(224, 54, 138, .35);
+      animation: latido 2.8s ease-out infinite;
     }
     .btn--secundario {
       background: rgba(255, 255, 255, .8);
       color: var(--rosa-oscuro);
     }
-    .btn:hover { transform: translateY(-.15cqw); }
+    .btn:hover { transform: translateY(calc(var(--u) * -.15)); }
     .btn--principal:hover { background: var(--rosa-oscuro); border-color: var(--rosa-oscuro); }
     .btn--secundario:hover { background: var(--blanco); }
     .btn:active { transform: scale(.97); }
-    .btn:focus-visible { outline: .3cqw solid #333; outline-offset: .3cqw; }
+    .btn:focus-visible { outline: calc(var(--u) * .3) solid #333; outline-offset: calc(var(--u) * .3); }
+
+    /* Aro suave que se expande desde el botón "Con música" */
+    @keyframes latido {
+      0%   { box-shadow: 0 calc(var(--u) * .3) calc(var(--u) * .8) rgba(224, 54, 138, .35), 0 0 0 0 rgba(255, 95, 168, .55); }
+      70%  { box-shadow: 0 calc(var(--u) * .3) calc(var(--u) * .8) rgba(224, 54, 138, .35), 0 0 0 calc(var(--u) * 1.6) rgba(255, 95, 168, 0); }
+      100% { box-shadow: 0 calc(var(--u) * .3) calc(var(--u) * .8) rgba(224, 54, 138, .35), 0 0 0 0 rgba(255, 95, 168, 0); }
+    }
 
     /* Celu: uno arriba del otro */
     @media (orientation: portrait) {
@@ -115,13 +156,21 @@
         top: 70%;                              /* celu: <- subí o bajá este número para moverlos */
         left: 49.7%;
         flex-direction: column;
-        gap: 1.6cqw;
+        gap: calc(var(--u) * 1.6);
       }
-      .btn { font-size: 3.8cqw; padding: 2cqw 5cqw; border-width: .5cqw; }
-      .btn--principal { box-shadow: 0 .8cqw 2cqw rgba(224, 54, 138, .35); }
-      .btn--secundario { font-size: 3.2cqw; padding: 1.5cqw 4.5cqw; }
+      .btn {
+        font-size: calc(var(--u) * 3.8);
+        padding: calc(var(--u) * 2) calc(var(--u) * 5);
+        border-width: calc(var(--u) * .5);
+      }
+      .btn--secundario { font-size: calc(var(--u) * 3.2); padding: calc(var(--u) * 1.5) calc(var(--u) * 4.5); }
       .btn:hover { transform: none; }
-      .btn:focus-visible { outline-width: .8cqw; outline-offset: .8cqw; }
+      .btn:focus-visible { outline-width: calc(var(--u) * .8); outline-offset: calc(var(--u) * .8); }
+      @keyframes latido {
+        0%   { box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 2) rgba(224, 54, 138, .35), 0 0 0 0 rgba(255, 95, 168, .55); }
+        70%  { box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 2) rgba(224, 54, 138, .35), 0 0 0 calc(var(--u) * 3.5) rgba(255, 95, 168, 0); }
+        100% { box-shadow: 0 calc(var(--u) * .8) calc(var(--u) * 2) rgba(224, 54, 138, .35), 0 0 0 0 rgba(255, 95, 168, 0); }
+      }
     }
 
     /* ====== CONTENIDO (las páginas van una debajo de otra) ====== */
@@ -136,6 +185,17 @@
 
     .pagina { display: block; position: relative; width: 100%; }
     .pagina img { display: block; width: 100%; height: auto; }
+
+    /* Cada página aparece con un fundido suave cuando llegás a ella */
+    .js .pagina img {
+      opacity: 0;
+      filter: blur(8px);
+      transition: opacity 1.1s ease, filter 1.1s ease;
+    }
+    .js .pagina.visible img {
+      opacity: 1;
+      filter: blur(0);
+    }
 
     /* Transición entre páginas (solo las que tienen la clase "pagina--fade") */
     .pagina--fade {
@@ -184,6 +244,22 @@
       border-radius: 50%;
     }
 
+    /* Aro rosa que pulsa alrededor del círculo (borrá este bloque si no te gusta) */
+    .zona--wsp::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 3px solid rgba(224, 54, 138, .6);
+      animation: aro 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes aro {
+      0%   { transform: scale(1);    opacity: .8; }
+      80%  { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+
     /* Celu */
     @media (orientation: portrait) {
       .zona--mapa {
@@ -203,6 +279,28 @@
     body.editar .zona {
       background: rgba(255, 95, 168, .35);
       outline: 2px dashed var(--rosa-oscuro);
+    }
+
+    /* ====== Brillitos que titilan (en todas las páginas) ====== */
+    .brillos {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 5;
+    }
+    .brillo {
+      position: absolute;
+      width: var(--s);
+      height: var(--s);
+      background: var(--c);
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+      opacity: 0;
+      animation: titilar var(--d) ease-in-out infinite;
+    }
+    @keyframes titilar {
+      0%, 100% { opacity: 0;   transform: scale(.4) rotate(0deg); }
+      50%      { opacity: .85; transform: scale(1)  rotate(45deg); }
     }
 
     /* ====== Botón de música flotante ====== */
@@ -226,9 +324,12 @@
       text-decoration: line-through;
     }
 
+    /* Si el celu tiene activada la opción "reducir movimiento", no hay animaciones */
     @media (prefers-reduced-motion: reduce) {
       .apertura, .btn { transition: none; }
+      .btn--principal, .zona--wsp::after { animation: none; }
       .contenido { animation: none; }
+      .js .pagina img { opacity: 1; filter: none; transition: none; }
     }
   </style>
 </head>
@@ -252,7 +353,7 @@
   <!-- ===== CONTENIDO: acá van las páginas que siguen ===== -->
   <div id="contenido" class="contenido" hidden>
 
-    <!-- Página 2 (sin efecto: se ve entera) -->
+    <!-- Página 2 (sin efecto de unión: se ve entera) -->
     <div class="pagina">
       <picture>
         <source media="(orientation: portrait)" srcset="celu-2.png">
@@ -328,6 +429,46 @@
         btnToggle.classList.add("silenciada");
       }
     });
+
+    /* ===== Cada página aparece suavemente cuando llegás a ella ===== */
+    document.documentElement.classList.add("js");
+    const observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          observador.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".pagina").forEach((p) => observador.observe(p));
+
+    /* ===== Brillitos que titilan ===== */
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const capa = document.createElement("div");
+      capa.className = "brillos";
+      capa.setAttribute("aria-hidden", "true");
+      const colores = ["#e8b84a", "#d9a93a", "#ff8fc0", "#ffb6d5"];
+      const cantidad = window.innerWidth < 700 ? 12 : 18;
+
+      function ubicar(el) {
+        el.style.left = Math.random() * 96 + "%";
+        el.style.top = Math.random() * 94 + "%";
+      }
+
+      for (let i = 0; i < cantidad; i++) {
+        const b = document.createElement("span");
+        b.className = "brillo";
+        b.style.setProperty("--s", (8 + Math.random() * 12).toFixed(1) + "px");
+        b.style.setProperty("--c", colores[Math.floor(Math.random() * colores.length)]);
+        b.style.setProperty("--d", (3.5 + Math.random() * 3).toFixed(1) + "s");
+        b.style.animationDelay = (-Math.random() * 5).toFixed(1) + "s";
+        ubicar(b);
+        // cuando termina cada titilada (está invisible) cambia de lugar
+        b.addEventListener("animationiteration", () => ubicar(b));
+        capa.appendChild(b);
+      }
+      document.body.appendChild(capa);
+    }
   </script>
 </body>
 </html>
